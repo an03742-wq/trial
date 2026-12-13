@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Athlete OS</title>
+<meta name="claude:search" content="A private, local-first training app for a teen athlete with a pull-up bar. Shows today’s 45-minute session, a guided session player with rest timer, a 4-week plan, test tracking, streaks and an exercise library. Adjusts for tiredness, soreness and pain. Dark theme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0a0d12;--card:#141a22;--line:#232c38;--tx:#eef3f8;--mu:#8693a3;--ac:#3fd0ff;--ok:#3ddc84;--wa:#ffb020;--rd:#ff5a5a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#app{max-width:560px;margin:0 auto;padding:12px 16px 110px}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;margin:0}
+h1{font-size:40px;line-height:1.05;margin:6px 0 2px}h2{font-size:26px}h3{font-size:20px;margin:22px 0 8px;color:var(--ac)}
+p{margin:6px 0}.mu{color:var(--mu)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font:700 22px "Barlow Condensed",sans-serif;letter-spacing:.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--ac);color:var(--ac);border-radius:99px;padding:2px 10px;font-size:14px}
+button.chip{background:transparent;font:inherit;font-size:15px;padding:6px 14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn,.btn2,.sm{border:0;border-radius:12px;padding:14px;width:100%;font-weight:600}
+.btn{background:var(--ac);color:#04121a;font-size:20px;padding:18px;margin:12px 0}
+.btn2{background:transparent;border:1px solid var(--line);margin-top:8px}
+.sm{width:auto;padding:8px 12px;background:var(--line)}
+.sel{background:var(--ac)!important;color:#04121a!important;border-color:var(--ac)!important}
+.opt{display:grid;grid-template-columns:90px repeat(3,1fr);gap:6px;align-items:center;margin:6px 0}
+.opt button,.rpe button,.pn button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 4px}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:600;font-size:14px}
+.g{background:#12331f;color:var(--ok)}.y{background:#3a2a08;color:var(--wa)}.r{background:#3a1212;color:var(--rd)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.big{font-size:52px;line-height:1}
+.set{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;margin:8px 8px 4px 0}
+.set.on,.ck.on{background:var(--ok);border-color:var(--ok);color:#04150b}
+.ck{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0}
+.rpe{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pn{display:flex;gap:8px}.pn button{flex:1}
+details{margin-top:8px}summary{cursor:pointer;color:var(--ac)}
+.day{display:grid;grid-template-columns:96px 1fr 18px;gap:8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:5px 0}
+.day.rest{opacity:.55}.day.now{border-color:var(--ac)}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--mu);align-self:center}.dot.d{background:var(--ok);border-color:var(--ok)}.dot.o{border-color:var(--wa)}
+.cov{display:grid;grid-template-columns:110px 1fr 24px;gap:8px;align-items:center;margin:5px 0;font-size:15px}
+.trk{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.trk i{display:block;height:100%;background:var(--ac)}
+.stat{display:flex;gap:10px}.stat>div{flex:1;text-align:center}.stat .big{color:var(--ac)}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0d1219;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;background:none;border:0;padding:14px 0;color:var(--mu);font-weight:600}nav .on{color:var(--ac)}
+.warn{color:var(--wa)}
+</style></head><body><div id="app"></div><nav id="nav"></nav>
+<script>
+const Q=["Speed","Power","Strength","Stability","Mobility","Flexibility","Balance","Coordination","Agility","Endurance","Core","Grip","Posture","Recovery"];
+const X={
+sprint:["Acceleration Sprints","Speed,Power","none","Legs","Lean forward from a split stance and drive the ground away for 10–20 m. Walk back fully recovered.","Standing up too early.","Fast marching starts","Falling starts"],
+split:["Split Squats","Strength,Stability","none,backpack","Legs","Take a long stride, drop the back knee straight down, push through the front heel.","Front knee caving inward.","Hold a wall for balance","Backpack-loaded split squats"],
+pullup:["Pull-ups","Strength,Grip","bar","Back","Hang with an overhand grip, pull your chest toward the bar, lower for a slow count of three.","Kipping or half reps.","Slow negatives","Paused pull-ups"],
+plank:["Plank","Core,Stability","none","Core","Forearms down, body in one line, squeeze your glutes and keep breathing.","Hips sagging or piking.","Plank on knees","Long-lever plank"],
+hip:["90/90 Hip Switches","Mobility,Flexibility","none","Hips","Sit with both knees bent at 90°, rotate your legs side to side and keep your chest tall.","Leaning back on your hands.","Hands behind you","Hands-free switches"],
+thor:["Thoracic Rotations","Mobility,Posture","none","Spine","On hands and knees, hand behind head, rotate the elbow to the ceiling and back.","Twisting from the lower back.","Smaller range","Add a 2 s hold"],
+hang:["Dead Hang","Grip,Mobility","bar","Shoulders","Hang with active shoulders, relaxed legs and steady breathing.","Shrugging up to your ears.","Feet on a chair","One-arm assisted hang"],
+jump:["Broad Jumps","Power,Coordination","none","Legs","Swing your arms, jump long, land softly on both feet and hold for 2 s.","Stiff, noisy landings.","Short hops","Single-leg bounds"],
+skater:["Lateral Bounds","Agility,Power","none","Legs","Push off one leg sideways, land on the other and stick the landing.","Letting the knee cave in.","Step-and-hold","Bound without pausing"],
+rdl:["Single-leg RDL","Stability,Balance","none,backpack","Hips","Hinge at the hips with the back leg long behind you, flat back, soft front knee.","Rounding the back.","Touch a wall","Hold a backpack"],
+bal:["Balance Reach","Balance,Stability","none","Ankles","Stand on one leg and reach the other foot forward, side and back without touching down.","Hopping to catch balance.","Fingertip support","Eyes closed"],
+row:["Table Rows","Strength,Posture","table","Back","Lie under a sturdy table, grip the edge and pull your chest up with a straight body.","Hips dropping.","Bend your knees","Feet on a chair"],
+push:["Push-ups","Strength,Core","none","Chest","Hands under shoulders, body straight, chest to the floor, press up.","Flared elbows or sagging hips.","Hands on a table","Feet on a chair"],
+dead:["Dead Bugs","Core,Coordination","none","Core","On your back, lower the opposite arm and leg while your lower back stays flat.","Back arching off the floor.","Legs only","Hold a backpack overhead"],
+ladder:["Quick Feet","Agility,Coordination","none","Legs","Chalk a line and shuffle across with rapid light steps, changing direction on cue.","Heavy, flat feet.","Slow tempo","Add direction changes"],
+walk:["Easy Walk or Jog","Endurance,Recovery","none","Legs","Keep a pace where you can speak in full sentences.","Going too hard.","Walk only","Add short strides"],
+breath:["Box Breathing","Recovery","none","Full body","Breathe in for 4 s, hold 4, out 4, hold 4.","Tensing the shoulders.","3 s counts","6 s counts"],
+ham:["Hamstring Stretch","Flexibility","chair","Legs","Rest a heel on a chair, hinge forward with a flat back and breathe slowly.","Bouncing.","Bend the knee slightly","Hold for 60 s"],
+wall:["Wall Drives","Speed,Power","none","Legs","Lean into a wall at about 45°, drive one knee up with a flat foot, then switch fast. Keep a straight line from head to heel.","Hips sagging back.","Slow held positions","Add 3 quick switches"],
+skip:["A-Skips","Speed,Coordination","none","Legs","Skip forward, driving the knee to hip height and striking the ground quickly under your hips.","Leaning back.","March in place","Faster skips with big arm drive"],
+stride:["Build-up Strides","Speed,Endurance","none","Legs","Run 40–60 m, building from easy to about 90% effort with relaxed shoulders. Walk back.","Going flat out from the start.","Shorter 20–30 m strides","Finish with a fast last 10 m"],
+squatj:["Squat Jumps","Power","none","Legs","Squat to parallel, jump straight up as high as you can, land softly and reset.","Landing with straight knees.","Quick bodyweight squats","Pause 2 s at the bottom"],
+pogo:["Pogo Hops","Power,Speed","none","Ankles","Hop in place on the balls of your feet with stiff ankles, leaving the floor as fast as you can.","Bending the knees too much.","Small calf-raise bounces","Single-leg pogos"],
+expush:["Explosive Push-ups","Power,Strength","none","Chest","Lower with control, then push up fast enough that your hands leave the floor.","Hips dropping.","Hands on a table","Clap between reps"],
+stick:["Hop and Stick","Balance,Power","none","Legs","Hop forward off one leg, land on the same leg and hold still for 2 s.","Knee wobbling inward on landing.","Land on two feet","Hop farther"],
+stepup:["Chair Step-ups","Strength,Stability","chair","Legs","Put your whole foot on a sturdy chair and stand up with that leg, then lower slowly.","Pushing off the back foot.","Use a lower step","Hold a backpack"],
+bridge:["Single-leg Glute Bridge","Strength,Stability","none","Hips","Lie on your back with one foot planted, lift your hips into a straight line and lower slowly.","Arching the lower back.","Two-leg bridge","Planted foot on a chair"],
+pike:["Pike Push-ups","Strength,Posture","none","Shoulders","Hips high in an upside-down V, bend your elbows so your head moves toward the floor, then press back up.","Flaring the elbows wide.","Hands on a table","Feet on a chair"],
+chin:["Chin-ups","Strength,Grip","bar","Arms","Hang with palms facing you, pull your chin over the bar and lower fully with control.","Half reps.","Slow negatives","Paused chin-ups"],
+sideplank:["Side Plank","Core,Stability","none","Core","Forearm under your shoulder, hips lifted so your body is a straight line from head to feet.","Hips dropping.","Knees bent","Top leg raised"],
+birddog:["Bird Dog","Core,Coordination,Stability","none","Core","On hands and knees, reach the opposite arm and leg out and hold level for 2 s without twisting.","Rotating the hips.","Legs only","Elbow-to-knee crunch"],
+squat:["Deep Squat Hold","Mobility,Flexibility","none","Hips","Sink into a deep squat with heels down and chest up, pressing the knees out.","Heels lifting.","Hold a doorframe","Add an overhead reach"],
+ankle:["Ankle Rocks","Mobility","none","Ankles","In a half-kneeling stance, drive your front knee over your toes while the heel stays down.","Heel lifting.","Smaller range","Hold the end position for 3 s"],
+wslide:["Wall Slides","Mobility,Posture","none","Shoulders","Back and arms against a wall, slide your arms up and down while keeping contact.","Arching the lower back.","Smaller range","Hold the top for 3 s"],
+hipflex:["Kneeling Hip Flexor Stretch","Flexibility,Mobility","none","Hips","Kneel in a lunge, tuck your pelvis under and shift forward until the front of the back hip stretches.","Arching the lower back.","Do it standing","Reach the same-side arm up"],
+fig4:["Figure-4 Stretch","Flexibility","none","Hips","Lie on your back, cross an ankle over the opposite knee and pull that thigh toward your chest.","Forcing the knee.","Pull gently","Hold for 45 s"],
+chest:["Doorway Chest Stretch","Flexibility,Posture","none","Chest","Forearm on a doorframe, step through until you feel a stretch across the front of the chest.","Shrugging the shoulder.","Lower arm height","Hold for 45 s"],
+tandem:["Heel-to-toe Walk","Balance,Coordination","none","Ankles","Walk in a straight line, placing each heel against the opposite toe, eyes forward.","Looking at your feet.","Wider stance","Walk backwards"],
+bear:["Bear Crawls","Coordination,Core,Endurance","none","Full body","On hands and feet with knees just off the floor, crawl forward moving opposite hand and foot together.","Hips bobbing up.","Crawl on hands and knees","Crawl backwards"],
+shuttle:["Three-line Shuttle","Agility,Speed,Endurance","none","Legs","Mark three lines 5 m apart. Start in the middle, sprint to one side and touch, sprint to the far line and touch, then finish through the middle.","Staying upright on turns.","Half-speed shuttle","Shorter rest"],
+cut:["45° Cut Drill","Agility,Speed","none","Legs","Sprint 5 m, plant the outside foot, push off at about 45° and accelerate again.","Reaching with the upper body.","Jog the cuts","Faster entry speed"],
+jog:["Steady Jog","Endurance","none","Legs","Run at a conversational pace with light, quick steps.","Starting too fast.","Walk-jog intervals","Add 2 minutes"],
+burpee:["Burpees","Endurance,Power","none","Full body","Squat, kick back to a plank, step or snap in, then jump up with arms overhead.","Sagging back in the plank.","Step back instead of jumping","Add a push-up"],
+climber:["Mountain Climbers","Endurance,Core","none","Core","In a high plank, drive your knees to your chest alternately at a steady fast pace.","Hips bouncing high.","Slower pace","Cross-body climbers"],
+hknee:["Hanging Knee Raises","Core,Grip","bar","Core","Hang from the bar and lift your knees toward your chest without swinging.","Swinging the body.","Lying knee raises","Straight-leg raises"],
+hollow:["Hollow Hold","Core","none","Core","Lie on your back, press your lower back down, lift shoulders and legs slightly and hold.","Lower back lifting off the floor.","Bend the knees","Arms overhead"],
+scap:["Scapular Pull-ups","Grip,Posture,Stability","bar","Shoulders","Hang from the bar and pull your shoulder blades down and back without bending the elbows.","Bending the elbows.","Feet on a chair","Hold 2 s each rep"],
+carry:["Backpack Carry","Grip,Core,Endurance","backpack","Full body","Hold a loaded backpack by its handle and walk tall for the set time.","Leaning to one side.","Lighter pack","Switch hands halfway"],
+yt:["Prone Y-T Raises","Posture,Stability","none","Back","Lie face down and lift your arms into a Y, then a T, squeezing your shoulder blades.","Shrugging the shoulders.","Arms lower","Add a 2 s hold"],
+legsup:["Legs-up-the-Wall","Recovery","none","Legs","Lie on your back with your legs resting up a wall and breathe slowly.","Rushing it.","Knees bent","Add box breathing"],
+catcow:["Cat-Cow","Recovery,Mobility,Posture","none","Spine","On hands and knees, round and arch your back slowly with your breath.","Moving too fast.","Smaller range","Pause at each end"],
+fast:["Fast Feet in Place","Agility,Speed,Coordination","none","Legs","Stand tall on the balls of your feet and tap your feet as fast as you can in a small area. Change tempo on a count.","Stomping with flat feet.","Slower tempo","Add quick shuffles left and right"],
+linehop:["Lateral Line Hops","Agility,Power,Coordination","none","Legs","Lay a line of tape or a book on the floor and hop side to side over it with soft, quick landings.","Landing with stiff legs.","Step over the line","Hop on one leg"],
+sqhop:["Four-square Hops","Agility,Coordination,Balance","none","Ankles","Mark a 50 cm square. Hop forward, right, back and left around it, staying light on the balls of your feet.","Letting your heels slap down.","Step around the square","Hop in random directions"],
+highk:["High Knees","Speed,Endurance,Coordination","none","Legs","Run on the spot, driving your knees to hip height with quick arm swings.","Leaning back.","March with high knees","Faster tempo"],
+jacks:["Jumping Jacks","Endurance,Coordination","none","Full body","Jump your feet out and arms overhead, then back together at a steady rhythm.","Landing with stiff knees.","Step-out jacks","Add a squat between reps"],
+minisq:["Single-leg Mini Squats","Balance,Strength,Stability","none","Legs","Stand on one leg and bend the knee a short way with hips back, then stand tall. Touch a wall lightly if needed.","Knee caving inward.","Hold a wall","Lower deeper"],
+pose:["Child’s Pose","Recovery,Flexibility","none","Back","Sit back on your heels with arms stretched forward and breathe slowly into your back.","Forcing the stretch.","Cushion under your hips","Walk your hands to one side"]};
+const SS={
+A:["Speed & Single-leg Strength","Speed,Strength,Stability","Builds acceleration and single-leg strength.",[["sprint",5,10,20,"m"],["split",3,8,12],["pullup",3,3,8],["plank",3,20,45,"s"]],1],
+B:["Mobility Flow","Mobility,Flexibility,Posture","Keeps your joints moving and recovery high.",[["hip",2,8,12],["thor",2,8,12],["hang",3,15,30,"s"]],0],
+C:["Power & Balance","Power,Balance,Stability","Trains explosive jumping and landing control.",[["jump",4,3,5],["skater",3,6,10],["rdl",3,6,10],["bal",2,5,8]],1],
+D:["Upper Strength & Core","Strength,Core,Grip","Builds pulling, pushing and trunk strength.",[["pullup",4,3,8],["row",3,8,12],["push",3,8,15],["dead",3,8,12]],1],
+E:["Agility & Engine","Agility,Coordination,Endurance","Quick feet and easy aerobic work.",[["ladder",4,15,25,"s"],["skater",2,6,10],["walk",1,10,20,"min"]],0],
+R:["Recovery Session","Recovery,Mobility,Endurance","Easy movement so you bounce back.",[["walk",1,10,15,"min"],["catcow",2,8,12],["legsup",1,2,5,"min"],["breath",3,4,6]],0]};
+const DAYS=["A","B","C","","D","E",""],DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],WK=["Foundation","Build","Peak","Deload & Test"];
+const WARM=["Easy jog or march, 2 min","Arm circles and leg swings","Hip openers","10 bodyweight squats","Practice reps of your first exercise"];
+const COOL=["Hamstring stretch, 45 s per side","Hip flexor stretch","Doorway chest stretch","Child’s pose with slow breathing"];
+const RD=[["Sleep","Great","OK","Poor"],["Soreness","Fresh","Some","Very sore"],["Energy","High","OK","Low"]];
+const TS=[["sprint","20 m sprint","s",1],["broad","Broad jump","cm",0],["vert","Vertical jump","cm",0],["pu","Max strict pull-ups","reps",0],["bw","Bodyweight","kg",0]];
+const $=s=>document.querySelector(s),KEY="athos1";
+let S,V={tab:"today",f:{}},P=null;
+const iso=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const mon=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.start)S={start:iso(mon()),logs:[],tests:[],prog:{},top:{},ov:{},rdy:null};if(!S.pf)S.pf=PFD()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const sd=()=>{const[a,b,c]=S.start.split("-").map(Number);return new Date(a,b-1,c)};
+const T=()=>{const n=new Date();n.setHours(0,0,0,0);return Math.max(0,Math.round((n-sd())/864e5))};
+const dt=i=>{const d=sd();d.setDate(d.getDate()+i);return d};
+const fmt=d=>d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const sess=j=>j in S.ov?S.ov[j]:DAYS[j%7],H=id=>id&&SS[id][4];
+const wkOf=i=>Math.floor(i%28/7),mm=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const chips=s=>`<div class=chips>${s.split(",").map(c=>`<span class=chip>${c}</span>`).join("")}</div>`;
+const PFD=()=>({focus:[],mins:45,space:0,eq:["bar","table","chair","backpack"]});
+const SP={sprint:2,skip:2,stride:2,shuttle:2,cut:2,jog:2,walk:2,bear:2,jump:1,stick:1,skater:1,ladder:1,carry:1};
+const SZ={20:[3,2,4,3],30:[4,3,6,5],45:[5,4,8,7],60:[5,4,8,7],75:[5,4,10,8]};
+const DP={A:"sprint wall skip stride fast highk split stepup bridge rdl pullup push row plank jump pogo",B:"hip thor hang ham squat ankle wslide hipflex fig4 chest catcow scap yt legsup pose breath bal sideplank dead walk",C:"jump squatj pogo stick skater linehop sqhop minisq wall fast rdl bal tandem sprint split plank ladder expush ankle",D:"pullup chin row push pike expush dead sideplank hknee hollow birddog plank scap yt carry hang",E:"ladder skater shuttle cut skip walk jog burpee climber bear tandem dead carry hip hipflex fig4 fast linehop sqhop highk jacks"};
+const SL={A:["Speed","Strength","Stability","Core","Power","Posture"],B:["Mobility","Flexibility","Recovery","Posture","Grip","Balance"],C:["Power","Speed","Balance","Agility","Stability","Core"],D:["Strength","Strength","Core","Grip","Posture","Stability"],E:["Agility","Coordination","Endurance","Flexibility","Core","Balance"]};
+const DF={sprint:[5,10,20,"m"],split:[3,8,12],pullup:[3,3,8],plank:[3,20,45,"s"],hip:[2,8,12],thor:[2,8,12],hang:[3,15,30,"s"],jump:[4,3,5],skater:[3,6,10],rdl:[3,6,10],bal:[2,5,8],row:[3,8,12],push:[3,8,15],dead:[3,8,12],ladder:[4,15,25,"s"],walk:[1,10,20,"min"],breath:[3,4,6],ham:[2,30,60,"s"],wall:[4,6,10,"s"],skip:[3,10,20,"m"],stride:[4,40,60,"m"],squatj:[3,5,8],pogo:[3,10,20],expush:[3,4,8],stick:[3,3,6],stepup:[3,8,12],bridge:[3,8,12],pike:[3,5,10],chin:[3,3,8],sideplank:[3,15,40,"s"],birddog:[3,8,12],squat:[2,30,60,"s"],ankle:[2,10,15],wslide:[2,8,12],hipflex:[2,30,45,"s"],fig4:[2,30,45,"s"],chest:[2,30,45,"s"],tandem:[2,10,16,"steps"],bear:[3,10,20,"m"],shuttle:[4,4,6],cut:[4,4,6],jog:[1,10,20,"min"],burpee:[3,5,10],climber:[3,20,40,"s"],hknee:[3,6,12],hollow:[3,15,30,"s"],scap:[3,6,10],carry:[3,20,40,"s"],yt:[2,8,12],legsup:[1,2,5,"min"],catcow:[2,8,12],fast:[3,15,25,"s"],linehop:[3,10,20],sqhop:[3,6,10],highk:[3,15,30,"s"],jacks:[3,20,40],minisq:[3,5,8],pose:[1,30,60,"s"]};
+const rnd=(a,b)=>Math.abs(Math.sin(a*12.9898+b*78.233)*43758.5453)%1;
+function G(id,i){if(!SL[id])return id=="R"?[SS.R[0],SS.R[1],SS.R[2],SS.R[3].filter(x=>(SP[x[0]]||0)<=(S.pf.space??0)),SS.R[4]]:SS.R;
+const pf=S.pf,fo=pf.focus,n={20:2,30:3,45:4,60:5,75:6}[pf.mins],sr=i==T()&&rdy()[1]==2,last={},pick=[];
+S.logs.forEach(l=>{for(const k in l.ex)if(l.ex[k])last[k]=Math.max(last[k]??-9,l.d)});
+const pool=DP[id].split(" ").filter(k=>(SP[k]||0)<=(pf.space??0)&&X[k][2].split(",").some(x=>x=="none"||pf.eq.includes(x)));
+const sc=k=>{const e=X[k];let s=fo.filter(f=>e[1].includes(f)).length*2+rnd(i+1,k.charCodeAt(0)+k.length)*2,d=i-(last[k]??-9);if(d<=2)s-=3;else if(d<=4)s-=1;if(sr&&e[3]=="Legs")s-=8;if(pick.some(p=>X[p][3]==e[3]))s-=2.5;return s};
+const sl=SL[id],o=pf.mins==20?Math.floor(i/7)%4:0,rt=[...sl.slice(o),...sl.slice(0,o)];for(const q of [rt[0],...fo,...rt.slice(1)]){if(pick.length>=n)break;const c=pool.filter(k=>!pick.includes(k)&&X[k][1].includes(q));if(c.length)pick.push(c.sort((a,b)=>sc(b)-sc(a))[0])}
+if(pick.length<n)pool.filter(k=>!pick.includes(k)).sort((a,b)=>sc(b)-sc(a)).slice(0,n-pick.length).forEach(k=>pick.push(k));
+const rk=k=>/Speed|Power|Agility/.test(X[k][1])?0:/Strength/.test(X[k][1])?1:2;pick.sort((a,b)=>rk(a)-rk(b));
+const f={};pick.forEach(k=>X[k][1].split(",").forEach(q=>f[q]=(f[q]||0)+1));
+const w=q=>(f[q]||0)+(fo.includes(q)?1.5:0),top=Object.keys(f).sort((a,b)=>w(b)-w(a)).slice(0,3),hit=fo.filter(q=>f[q]);
+return[SS[id][0],top.join(","),SS[id][2]+(hit.length?` Includes your focus: ${hit.join(", ")}.`:"")+(sr?" Legs are sore, so lower-body work is skipped where possible.":""),pick.map(k=>[k,...DF[k]]),SS[id][4]]}
+function vNeed(){const p=S.pf,b=(c,a,k,v,l)=>`<button class="${c?"sel ":""}chip" data-a=${a} data-${k}="${v}">${l}</button>`;
+return `<h2>Your needs</h2><p class=mu>Each day’s workout is built from this and how you feel that morning.</p><h3>Focus: pick up to 3</h3><div class=chips>${Q.map(q=>b(p.focus.includes(q),"nf","q",q,q)).join("")}</div><h3>Time per session</h3><div class=chips>${[20,30,45,60,75].map(m=>b(p.mins==m,"nm","n",m,m+" min")).join("")}</div><h3>Space you have</h3><div class=chips>${[[0,"Tiny: one mat-sized spot"],[1,"Small: a few steps"],[2,"Open: room to run"]].map(([k,l])=>b((p.space??0)==k,"ns","n",k,l)).join("")}</div><h3>Equipment you have</h3><div class=chips>${[["bar","Pull-up bar"],["table","Sturdy table"],["chair","Chair"],["backpack","Backpack"]].map(([k,l])=>b(p.eq.includes(k),"ne","q",k,l)).join("")}</div><button class=btn data-a=ndone>Build my workouts</button>`}
+function items(se,wk,lv){return se[3].map(([x,n,a,b,u])=>{let s=n;if(se[4]){if(n>=3)s+=[0,0,1,-1][wk];if(lv=="y"&&s>=2)s--}s=Math.max(1,s);return{id:x,s,a,b,u:u||"",v:0,d:Array(s).fill(false)}})}
+const reps=it=>Math.min(it.b,it.a+(S.prog[it.id]||0)),rl=it=>`${it.s} × ${reps(it)}${it.u?" "+it.u:""}`;
+const rdy=()=>S.rdy&&S.rdy.d==T()?S.rdy.a:[null,null,null];
+function lvl(){const k=rdy().filter(x=>x!=null),p=k.filter(x=>x==2).length,o=k.filter(x=>x==1).length;return p>=2?"r":(p==1||o>=2)?"y":"g"}
+const LT={g:"Green: run the session as written",y:"Yellow: one set trimmed from each hard exercise",r:"Red: switching to a recovery session"};
+function vToday(){const t=T(),id=sess(t),wk=wkOf(t),lg=S.logs.find(l=>l.d==t);
+let h=`<p class=mu>${DN[t%7]}, ${fmt(dt(t))} · Week ${wk+1}: ${WK[wk]}</p>`;
+if(lg)return h+`<div class=card><h2>Session complete</h2><p>RPE ${lg.rpe} · ${lg.mins} min. Eat, hydrate and sleep well.</p></div>`;
+if(!id)return h+`<h1>Rest day</h1><p>Recovery is the session.</p><button class=btn2 data-a=start data-i=R>Do an optional easy recovery session</button>`;
+const L=lvl(),r=rdy(),lv=L=="r"?"R":id,q=G(lv,t);
+h+=`<h1>${q[0]}</h1><p class=mu>${lv=="R"?20:S.pf.mins} minutes · built fresh for today</p>${S.pfSet?"":`<p class=warn>Tip: set your focus, time and equipment below. Each day’s workout is built from them.</p>`}${chips(q[1])}<p>${q[2]}</p>`;
+h+=`<div class=card><b>How are you today?</b>${RD.map((x,i)=>`<div class=opt><span class=mu>${x[0]}</span>${[1,2,3].map((n,j)=>`<button class="${r[i]===j?"sel":""}" data-a=rd data-r=${i} data-v=${j}>${x[n]}</button>`).join("")}</div>`).join("")}<span class="pill ${L}">${LT[L]}</span></div>`;
+h+=`<button class=btn data-a=start>Start today’s session</button>`;
+
+h+=`<details><summary>Preview the workout</summary>${items(q,wk,L).map(it=>`<div class=row><span>${X[it.id][0]}</span><span class=mu>${rl(it)}</span></div>`).join("")}</details>`;
+h+=`<button class=btn2 data-a=tab data-t=need>${S.pfSet?"Change focus, time or equipment":"Set my focus, time and equipment"}</button>`;if(wk==3&&t%7>=4)h+=`<p class=warn>Test week: log your tests in Progress.</p>`;
+return h}
+function vPlay(){if(P.fin)return vFin();
+let h=`<div class=bar><div class=row><span class=big id=tm>${mm(P.t)}</span><span class=big id=rs style="color:var(--ac)">${P.rest?mm(P.rest):"rest"}</span></div>
+<div class=row style="margin-top:8px"><button class=sm data-a=rest data-n=60>60 s</button><button class=sm data-a=rest data-n=90>90 s</button><button class=sm data-a=rest data-n=120>120 s</button><button class=sm data-a=pause>${P.paused?"Resume":"Pause"}</button></div></div>`;
+h+=`<h3>Warm-up · ${P.z[2]} min</h3><div class=card>${WARM.slice(0,P.z[0]).map((x,i)=>`<button class="ck ${P.w[i]?"on":""}" data-a=wc data-g=w data-k=${i}>${x}</button>`).join("")}</div><h3>Main</h3>`;
+P.items.forEach((it,k)=>{const e=X[it.id],nm=[e[6],e[0],e[7]][it.v+1],nx=it.v==0?"easier":it.v==-1?"harder":"standard";
+h+=`<div class=card><div class=row><b>${nm}</b><span class=mu>${rl(it)}</span></div>${chips(e[1])}<div>${it.d.map((c,j)=>`<button class="set ${c?"on":""}" data-a=set data-k=${k} data-j=${j}>${j+1}</button>`).join("")}</div>
+<details><summary>How to</summary><p>${e[4]}</p><p class=mu>Common mistake: ${e[5]}</p></details><button class=btn2 data-a=swap data-k=${k}>Swap to ${nx} version</button></div>`});
+h+=`<h3>Cool-down · ${P.z[3]} min</h3><div class=card>${COOL.slice(0,P.z[1]).map((x,i)=>`<button class="ck ${P.c[i]?"on":""}" data-a=wc data-g=c data-k=${i}>${x}</button>`).join("")}</div><button class=btn data-a=fin>Finish session</button>`;
+return h}
+function vFin(){if(P.sum)return `<h1>Nice work</h1>${P.sum.map(m=>`<div class=card>${m}</div>`).join("")}<button class=btn data-a=home>Back to Today</button>`;
+return `<h1>How did that feel?</h1><p class=mu>Effort from 1 (easy) to 10 (max)</p><div class=rpe>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${P.rpe==n?"sel":""}" data-a=rpe data-n=${n}>${n}</button>`).join("")}</div>
+<h3>Any sharp pain?</h3><div class=pn><button class="${P.pain===false?"sel":""}" data-a=pain data-n=0>No</button><button class="${P.pain?"sel":""}" data-a=pain data-n=1>Yes</button></div>
+${P.pain?`<p class=warn>Stop the painful movement today and use the easier swap. If it lingers, see a doctor or physio.</p>`:""}
+<h3>Note (optional)</h3><textarea id=nt rows=3>${P.note||""}</textarea><button class=btn data-a=save>Save session</button>`}
+function endSess(){const qs=new Set(),ex={};P.items.forEach(it=>{const n=it.d.filter(Boolean).length;ex[it.id]=n;if(n)X[it.id][1].split(",").forEach(c=>qs.add(c))});
+const rpe=P.rpe||5;S.logs.push({d:T(),sid:P.sid,rpe,note:P.note||"",pain:!!P.pain,qs:[...qs],mins:Math.max(1,Math.round(P.t/60)),ex});
+const m=[];
+if(P.pain)m.push("Pain flagged. Skip that movement next time, use the easier swap, and see a professional if it persists.");
+else if(rpe>=9)m.push("That was a 9–10 effort, so your targets will hold steady next time.");
+else if(P.sid!="R"){m.push("Where you finished every set, targets go up by one rep next time.");
+P.items.forEach(it=>{if(!it.d.every(Boolean))return;const mx=it.b-it.a,p=S.prog[it.id]||0;if(p<mx)S.prog[it.id]=p+1;else{S.top[it.id]=(S.top[it.id]||0)+1;if(S.top[it.id]>=2){S.top[it.id]=0;m.push(`${X[it.id][0]}: top of the range twice. Add a set or a small load next time.`)}}})}
+m.push(`${Math.max(1,Math.round(P.t/60))} min logged. Recovery starts now.`);P.sum=m;save()}
+function vPlan(){const t=T(),cs=Math.floor(t/28)*28;let h="";
+if(V.sel!=null){const i=V.sel,id=sess(i);h+=`<div class=card><h2>${id?SS[id][0]:"Rest day"}</h2><p class=mu>${DN[i%7]} ${fmt(dt(i))}${id&&i>=t?" · rebuilt on the day from how you feel":""}</p>${id?chips(G(id,i)[1])+items(G(id,i),wkOf(i),"g").map(it=>`<div class=row><span>${X[it.id][0]}</span><span class=mu>${rl(it)}</span></div>`).join(""):""}`;
+if(id&&i>=t&&!S.logs.some(l=>l.d==i))h+=`<button class=btn2 data-a=mv data-i=${i}>${V.w==i?"Two hard days would stack. Tap again to move anyway":"Move to tomorrow"}</button>`;
+h+=`<button class=btn2 data-a=close>Close</button></div>`}
+for(let w=0;w<4;w++){h+=`<h3>Week ${w+1}: ${WK[w]}</h3>`;
+for(let k=0;k<7;k++){const i=cs+w*7+k,id=sess(i),dn=S.logs.some(l=>l.d==i);
+h+=`<button class="day ${id?"":"rest"} ${i==t?"now":""}" data-a=sel data-i=${i}><span class=mu>${DN[k]} ${fmt(dt(i))}</span><span>${id?SS[id][0]+` <span class=mu>· ${SS[id][1].split(",")[0]}</span>`:"Rest"}</span><span class="dot ${dn?"d":id&&i<t?"o":""}"></span></button>`}}
+return h+`<p class=mu>Amber ring: a session still open. Nothing to catch up on, just move forward.</p>`}
+function streaks(){const t=T();let run=0,best=0;for(let i=0;i<=t;i++){const id=sess(i);if(!id)continue;if(S.logs.some(l=>l.d==i)){run++;best=Math.max(best,run)}else if(i<t)run=0}return[run,best]}
+const sp=v=>{if(v.length<2)return"";const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;return`<svg viewBox="0 0 80 24" width=80 height=24><polyline fill=none stroke="#3fd0ff" stroke-width=2 points="${v.map((y,i)=>`${(i*76/(v.length-1)+2).toFixed(1)},${(22-(y-mn)/r*20).toFixed(1)}`).join(" ")}"/></svg>`};
+function vProg(){const t=T(),ws=Math.floor(t/7)*7,wl=S.logs.filter(l=>l.d>=ws&&l.d<ws+7),cnt={};
+wl.forEach(l=>l.qs.forEach(q=>cnt[q]=(cnt[q]||0)+1));
+const[cur,best]=streaks();let pl=0,dn=0,open=0,md=0,mp=0;for(let i=ws;i<ws+7;i++)if(sess(i)){pl++;if(S.logs.some(l=>l.d==i))dn++}
+for(let i=0;i<=t;i++)if(sess(i)){const d=S.logs.some(l=>l.d==i);if(!d&&i<t)open++;if(i>t-28){mp++;if(d)md++}}
+let h=`<h3>Quality coverage this week</h3><div class=card>${Q.map(q=>`<div class=cov><span>${q}</span><div class=trk><i style="width:${Math.min(100,(cnt[q]||0)*50)}%"></i></div><span class=mu>${cnt[q]||0}</span></div>`).join("")}<p class=mu>A blind-spot check, not a score. Empty bars show what the week hasn’t hit yet.</p></div>`;
+h+=`<h3>Streak</h3><div class="card stat"><div><div class=big>${cur}</div><span class=mu>Current</span></div><div><div class=big>${best}</div><span class=mu>Best</span></div></div><p class=mu>Rest days count as recovery and never break a streak.</p>`;
+h+=`<h3>Tests</h3><div class=card>${TS.map(([k,n,u,lo])=>{const v=S.tests.filter(x=>x[k]!=null).map(x=>x[k]);const pb=v.length?(lo?Math.min(...v):Math.max(...v)):null;return`<div class=row style="margin:8px 0"><div><b>${n}</b><br><span class=mu>${pb==null?"No result yet":`Best ${pb} ${u}${lo?" (lower is better)":""}`}</span></div>${sp(v)}</div>`}).join("")}
+<div class=tg style="margin-top:10px">${TS.map(([k,n,u])=>`<input id=t_${k} type=number step=any inputmode=decimal placeholder="${n} (${u})">`).join("")}</div><button class=btn2 data-a=tsave>Save test results</button></div>`;
+h+=`<h3>Adherence</h3><div class="card stat"><div><div class=big>${dn}/${pl}</div><span class=mu>This week</span></div><div><div class=big>${md}/${mp}</div><span class=mu>Last 28 days</span></div></div>`;
+if(open)h+=`<p class=mu>${open} earlier session${open>1?"s":""} still open. No stress: the plan keeps moving forward.</p>`;return h}
+function ll(){const f=V.f,s=(f.s||"").toLowerCase();return Object.values(X).filter(e=>(!s||e[0].toLowerCase().includes(s))&&(!f.q||e[1].includes(f.q))&&(!f.e||e[2].includes(f.e))&&(!f.a||e[3]==f.a)).map(e=>`<details class=card><summary>${e[0]}</summary>${chips(e[1])}<p class=mu>Equipment: ${e[2].replace(",",", ")} · ${e[3]}</p><p>${e[4]}</p><p><b>Common mistake:</b> ${e[5]}</p><p><b>Easier:</b> ${e[6]}<br><b>Harder:</b> ${e[7]}</p></details>`).join("")||`<p class=mu>No matches. Clear a filter.</p>`}
+function vLib(){const f=V.f,o=(a,v)=>a.map(x=>`<option ${x==v?"selected":""}>${x}</option>`).join("");
+const ar=[...new Set(Object.values(X).map(e=>e[3]))];
+return `<input id=ls placeholder="Search exercises" value="${f.s||""}"><div class=tg style="margin:8px 0"><select id=lq><option value="">All qualities</option>${o(Q,f.q)}</select><select id=le><option value="">Any equipment</option>${o(["none","bar","backpack","table","chair"],f.e)}</select></div><select id=la><option value="">Any body area</option>${o(ar,f.a)}</select><div id=ll>${ll()}</div>`}
+function vSet(){return `<h2>Settings and backup</h2><p class=mu>Everything stays on this device. Copy the backup text to move it elsewhere.</p><textarea id=bk rows=5>${JSON.stringify(S).replace(/</g,"&lt;")}</textarea><button class=btn2 data-a=imp>Load backup text</button><button class=btn2 data-a=rst>${V.rc?"Tap again to restart from this week":"Restart the 4-week program"}</button><p id=sm class=mu></p>`}
+const NAV=[["today","Today"],["plan","Plan"],["prog","Progress"],["lib","Library"]];
+function render(){const a=$("#app");let h;
+if(P)h=vPlay();else h=`<div class=top><span class=logo>Athlete OS</span>${["set","need"].includes(V.tab)?`<button class=sm data-a=tab data-t=today>Close</button>`:`<button class=sm data-a=tab data-t=set aria-label="Settings">⚙︎</button>`}</div>`+{today:vToday,plan:vPlan,prog:vProg,lib:vLib,set:vSet,need:vNeed}[V.tab]();
+a.innerHTML=h;const n=$("#nav");n.style.display=P?"none":"flex";n.innerHTML=NAV.map(([k,l])=>`<button class="${V.tab==k?"on":""}" data-a=tab data-t=${k}>${l}</button>`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,d=b.dataset,t=T();
+if(P&&P.fin&&$("#nt"))P.note=$("#nt").value;
+if(a=="tab"){V.tab=d.t;V.sel=null;V.rc=0}
+else if(a=="rd"){const r=rdy().slice();r[+d.r]=+d.v;S.rdy={d:t,a:r};save()}
+else if(a=="start"){const L=lvl(),sid=d.i||(L=="r"?"R":sess(t));P={sid,items:items(G(sid,t),wkOf(t),L),z:SZ[S.pf.mins],w:[],c:[],t:0,rest:0,paused:false,last:90}}
+else if(a=="set"){const it=P.items[+d.k];it.d[+d.j]=!it.d[+d.j];if(it.d[+d.j])P.rest=P.last}
+else if(a=="swap"){const it=P.items[+d.k];it.v=it.v==0?-1:it.v==-1?1:0}
+else if(a=="wc"){P[d.g][+d.k]=!P[d.g][+d.k]}
+else if(a=="rest"){P.rest=P.last=+d.n}
+else if(a=="pause"){P.paused=!P.paused}
+else if(a=="fin"){P.fin=true;window.scrollTo(0,0)}
+else if(a=="rpe"){P.rpe=+d.n}
+else if(a=="pain"){P.pain=d.n=="1"}
+else if(a=="save"){endSess();window.scrollTo(0,0)}
+else if(a=="home"){P=null;V.tab="today"}
+else if(a=="sel"){V.sel=+d.i;V.w=null}
+else if(a=="close"){V.sel=null}
+else if(a=="mv"){const i=+d.i,o={...S.ov};o[i]=sess(i+1)||"";o[i+1]=sess(i);const g=j=>j in o?o[j]:DAYS[j%7];
+if([i-1,i,i+1].some(j=>H(g(j))&&H(g(j+1)))&&V.w!=i){V.w=i}else{S.ov=o;V.w=null;V.sel=null;save()}}
+else if(a=="nf"){const f=S.pf.focus;S.pf.focus=f.includes(d.q)?f.filter(x=>x!=d.q):[...f,d.q].slice(-3);save()}
+else if(a=="ns"){S.pf.space=+d.n;save()}
+else if(a=="nm"){S.pf.mins=+d.n;save()}
+else if(a=="ne"){const e=S.pf.eq;S.pf.eq=e.includes(d.q)?e.filter(x=>x!=d.q):[...e,d.q];save()}
+else if(a=="ndone"){S.pfSet=true;V.tab="today";save()}
+else if(a=="tsave"){const r={d:t};let any=0;TS.forEach(([k])=>{const v=parseFloat($("#t_"+k).value);if(!isNaN(v)){r[k]=v;any=1}});if(any){S.tests.push(r);save()}}
+else if(a=="imp"){try{const j=JSON.parse($("#bk").value);if(!j.start||!Array.isArray(j.logs))throw 0;S=j;if(!S.pf)S.pf=PFD();save();$("#sm").textContent="Backup loaded."}catch(x){$("#sm").textContent="That text isn’t a valid backup. Paste the full backup and try again.";return}}
+else if(a=="rst"){if(V.rc){S.start=iso((()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})());S.ov={};S.rdy=null;save();V.rc=0;V.tab="today"}else V.rc=1}
+render()});
+document.addEventListener("input",e=>{if(!["ls","lq","le","la"].includes(e.target.id))return;V.f={s:$("#ls").value,q:$("#lq").value,e:$("#le").value,a:$("#la").value};$("#ll").innerHTML=ll()});
+setInterval(()=>{if(!P||P.paused||P.fin)return;P.t++;if(P.rest>0){P.rest--;if(!P.rest){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}}
+const a=$("#tm"),b=$("#rs");if(a)a.textContent=mm(P.t);if(b)b.textContent=P.rest?mm(P.rest):"rest"},1000);
+load();render();
+</script></body></html>
